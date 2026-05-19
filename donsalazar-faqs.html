@@ -1,0 +1,559 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Don Salazar — Preguntas Frecuentes</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700;900&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --cafe: #2C1A0E;
+    --espresso: #1A0A02;
+    --crema: #F5EDD8;
+    --latte: #C8A97A;
+    --gold: #B8860B;
+    --steam: #F9F4EC;
+    --text: #2C1A0E;
+    --muted: #8B6A4A;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    background: var(--steam);
+    color: var(--text);
+    font-family: 'DM Sans', sans-serif;
+    min-height: 100vh;
+  }
+
+  /* HEADER */
+  header {
+    background: var(--espresso);
+    padding: 60px 40px 50px;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+  }
+
+  header::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(ellipse at 50% 120%, #5C3A1E 0%, transparent 70%);
+  }
+
+  .header-eyebrow {
+    font-family: 'DM Sans', sans-serif;
+    font-size: 11px;
+    letter-spacing: 4px;
+    text-transform: uppercase;
+    color: var(--latte);
+    margin-bottom: 16px;
+    position: relative;
+  }
+
+  header h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(40px, 7vw, 72px);
+    color: var(--crema);
+    font-weight: 900;
+    line-height: 1;
+    position: relative;
+  }
+
+  header h1 span {
+    color: var(--latte);
+  }
+
+  .header-sub {
+    margin-top: 16px;
+    color: #A07850;
+    font-size: 15px;
+    font-weight: 300;
+    position: relative;
+  }
+
+  /* SEARCH */
+  .search-wrap {
+    background: var(--cafe);
+    padding: 28px 40px;
+    display: flex;
+    justify-content: center;
+  }
+
+  .search-box {
+    display: flex;
+    align-items: center;
+    background: #3D2510;
+    border: 1px solid #5C3A1E;
+    border-radius: 4px;
+    width: 100%;
+    max-width: 640px;
+    overflow: hidden;
+    transition: border-color .2s;
+  }
+
+  .search-box:focus-within { border-color: var(--latte); }
+
+  .search-icon {
+    padding: 0 16px;
+    color: var(--muted);
+    font-size: 18px;
+  }
+
+  .search-box input {
+    flex: 1;
+    background: transparent;
+    border: none;
+    outline: none;
+    color: var(--crema);
+    font-family: 'DM Sans', sans-serif;
+    font-size: 15px;
+    padding: 14px 0;
+  }
+
+  .search-box input::placeholder { color: #6B4A2A; }
+
+  /* CATEGORY TABS */
+  .tabs-wrap {
+    background: var(--crema);
+    border-bottom: 1px solid #E0D0B0;
+    padding: 0 40px;
+    display: flex;
+    gap: 0;
+    overflow-x: auto;
+    scrollbar-width: none;
+  }
+
+  .tabs-wrap::-webkit-scrollbar { display: none; }
+
+  .tab {
+    padding: 16px 20px;
+    font-size: 12px;
+    font-weight: 500;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    color: var(--muted);
+    cursor: pointer;
+    border-bottom: 2px solid transparent;
+    white-space: nowrap;
+    transition: color .2s, border-color .2s;
+    background: none;
+    border-top: none;
+    border-left: none;
+    border-right: none;
+    font-family: 'DM Sans', sans-serif;
+  }
+
+  .tab:hover { color: var(--cafe); }
+  .tab.active { color: var(--cafe); border-bottom-color: var(--gold); font-weight: 700; }
+
+  /* MAIN LAYOUT */
+  .main {
+    max-width: 900px;
+    margin: 0 auto;
+    padding: 48px 24px 80px;
+  }
+
+  /* CATEGORY SECTION */
+  .cat-section { display: none; }
+  .cat-section.visible { display: block; }
+
+  .cat-header {
+    display: flex;
+    align-items: baseline;
+    gap: 12px;
+    margin-bottom: 32px;
+  }
+
+  .cat-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 28px;
+    font-weight: 700;
+    color: var(--cafe);
+  }
+
+  .cat-count {
+    font-size: 12px;
+    color: var(--muted);
+    letter-spacing: 1px;
+  }
+
+  /* SUBCATEGORY */
+  .subcat { margin-bottom: 36px; }
+
+  .subcat-label {
+    font-size: 10px;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    color: var(--latte);
+    font-weight: 500;
+    margin-bottom: 12px;
+    padding-left: 2px;
+  }
+
+  /* FAQ ITEM */
+  .faq-item {
+    background: white;
+    border: 1px solid #E8DCC8;
+    border-radius: 2px;
+    margin-bottom: 4px;
+    overflow: hidden;
+    transition: box-shadow .2s;
+  }
+
+  .faq-item:hover { box-shadow: 0 2px 16px rgba(44,26,14,.08); }
+  .faq-item.open { box-shadow: 0 4px 24px rgba(44,26,14,.12); }
+
+  .faq-q {
+    width: 100%;
+    text-align: left;
+    background: none;
+    border: none;
+    padding: 20px 24px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    cursor: pointer;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 15px;
+    font-weight: 500;
+    color: var(--cafe);
+    line-height: 1.4;
+    transition: background .15s;
+  }
+
+  .faq-q:hover { background: #FDFAF5; }
+  .faq-item.open .faq-q { background: #FDF8EE; }
+
+  .faq-icon {
+    width: 22px;
+    height: 22px;
+    flex-shrink: 0;
+    border-radius: 50%;
+    border: 1.5px solid var(--latte);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--gold);
+    font-size: 14px;
+    transition: transform .25s, background .2s;
+  }
+
+  .faq-item.open .faq-icon {
+    background: var(--gold);
+    color: white;
+    transform: rotate(45deg);
+  }
+
+  .faq-a {
+    max-height: 0;
+    overflow: hidden;
+    transition: max-height .35s ease;
+  }
+
+  .faq-a-inner {
+    padding: 0 24px 20px;
+    font-size: 14px;
+    color: #4A2E18;
+    line-height: 1.75;
+    border-top: 1px solid #F0E8D8;
+    padding-top: 16px;
+    white-space: pre-line;
+  }
+
+  .faq-a-inner a {
+    color: var(--gold);
+    text-decoration: none;
+    border-bottom: 1px solid;
+  }
+
+  /* NO RESULTS */
+  #no-results {
+    display: none;
+    text-align: center;
+    padding: 80px 20px;
+  }
+
+  #no-results .icon { font-size: 40px; margin-bottom: 16px; }
+  #no-results p { color: var(--muted); font-size: 15px; }
+
+  /* FOOTER */
+  footer {
+    background: var(--espresso);
+    padding: 32px 40px;
+    text-align: center;
+    color: #6B4A2A;
+    font-size: 12px;
+    letter-spacing: 1px;
+  }
+
+  footer strong { color: var(--latte); }
+
+  /* HIGHLIGHT */
+  mark {
+    background: #F5E06A;
+    color: var(--cafe);
+    border-radius: 2px;
+    padding: 0 2px;
+  }
+
+  @media (max-width: 600px) {
+    header { padding: 40px 20px 36px; }
+    .search-wrap { padding: 20px; }
+    .tabs-wrap { padding: 0 12px; }
+    .main { padding: 32px 16px 60px; }
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <p class="header-eyebrow">☕ Don Salazar Café</p>
+  <h1>Preguntas <span>Frecuentes</span></h1>
+  <p class="header-sub">Todo lo que necesitas saber sobre nuestros productos y servicios</p>
+</header>
+
+<div class="search-wrap">
+  <div class="search-box">
+    <span class="search-icon">🔍</span>
+    <input type="text" id="searchInput" placeholder="Busca tu pregunta aquí…">
+  </div>
+</div>
+
+<div class="tabs-wrap" id="tabsWrap">
+  <button class="tab active" data-cat="all">Todas</button>
+</div>
+
+<div class="main" id="mainContent">
+  <div id="no-results">
+    <div class="icon">☕</div>
+    <p>No encontramos resultados para tu búsqueda.</p>
+  </div>
+</div>
+
+<footer>
+  <strong>Don Salazar</strong> &nbsp;·&nbsp; Café de especialidad peruano &nbsp;·&nbsp; WhatsApp: 960 350 938
+</footer>
+
+<script>
+const faqs = [
+  { cat: "CAFETERÍAS", sub: "Horarios y ubicación", q: "¿Cuántas cafeterías tienes?", a: "Contamos con 9 sedes: Miraflores, San Isidro, San Miguel, Jockey Plaza, Fontana, Higuereta, UP, Real Plaza Salaverry, Punta Hermosa." },
+  { cat: "CAFETERÍAS", sub: "Horarios y ubicación", q: "¿Cuáles son las direcciones de las cafeterías?", a: "Las direcciones son:\n1. Sede San Isidro: Calle Camelias 185, San Isidro.\n2. Sede Miraflores: Av. Jose Pardo 148, Miraflores. Ref. Cruce de la Av. Jose Pardo con Av. Comandante Espinar.\n3. Sede San Miguel: Segundo Piso del centro comercial Plaza San Miguel.\n4. Sede Jockey: Segundo Piso del centro comercial Jockey Plaza. Ref. Frente a Dollarcity.\n5. Sede Fontana: Av. La Fontana 790, La Molina. Ref. Dentro de Tottus La Fontana.\n6. Sede Salaverry: Segundo Piso del centro comercial Real Plaza Salaverry. Ref. Al lado de Ripley.\n7. Sede Punta Hermosa: Dentro del centro comercial Boulevard Puntamar. Ref. Al frente de Tottus.\n8. Sede Higuereta: Av. Aviación 5051, Santiago de Surco.\n9. Sede UP: Exclusivo para la comunidad UP." },
+  { cat: "CAFETERÍAS", sub: "Horarios y ubicación", q: "¿Tienen estacionamiento disponible?", a: "Contamos con estacionamiento disponible en nuestros locales ubicados en centros comerciales como: Plaza Vea Higuereta, Real Plaza Salaverry, Tottus La Fontana, Plaza San Miguel, Jockey Plaza y Boulevard Punta Hermosa. En nuestros locales de San Isidro y Miraflores no contamos con estacionamiento." },
+  { cat: "CAFETERÍAS", sub: "Menú y Precios", q: "¿Podrías brindarme la carta de la cafetería?", a: "Con gusto, ¿de qué local te gustaría ver la carta? Las cartas varían dependiendo la sede." },
+  { cat: "CAFETERÍAS", sub: "Menú y Precios", q: "¿Qué tipo de café ofrecen?", a: "En Don Salazar trabajamos con café de especialidad de origen único y mezclas cuidadosamente seleccionadas de nuestra finca ubicada en Villa Rica. Ofrecemos métodos de preparación como espresso, V60, Chemex, Aeropress y cold brew, entre otros." },
+  { cat: "CAFETERÍAS", sub: "Menú y Precios", q: "¿Tienen opciones sin lactosa o leches vegetales?", a: "Sí, contamos con leche de almendra como alternativa a la leche deslactosada que solemos usar, con un costo adicional pequeño." },
+  { cat: "CAFETERÍAS", sub: "Menú y Precios", q: "¿Tienen opciones de comida?", a: "Sí, ofrecemos una selección de acompañamientos dulces como galletas y salados como empanadas o sandwiches que complementan perfectamente nuestra carta de cafés." },
+  { cat: "CAFETERÍAS", sub: "Métodos de pago", q: "¿Qué métodos de pago aceptan?", a: "Aceptamos efectivo, tarjetas de débito y crédito (Visa, Mastercard), transferencias bancarias y pagos por Yape y Plin." },
+  { cat: "CAFETERÍAS", sub: "Métodos de pago", q: "¿Tienen mínimo de consumo para pagar con tarjeta?", a: "No manejamos mínimo de consumo para pagos con tarjeta." },
+  { cat: "CAFETERÍAS", sub: "Métodos de pago", q: "¿Emiten boleta o factura?", a: "Sí, emitimos boleta simple y electrónica. Si necesitas factura, indícalo al momento de realizar tu pedido y ten a la mano tu RUC." },
+  { cat: "CAFETERÍAS", sub: "Reservas y pedidos", q: "¿Necesito hacer una reserva para sentarme?", a: "Para visitas individuales o grupos pequeños no es necesario. Para grupos de 8 personas o más, recomendamos reservar con anticipación para garantizar tu espacio." },
+  { cat: "CAFETERÍAS", sub: "Reservas y pedidos", q: "¿Cómo puedo hacer una reserva?", a: "Puedes reservar escribiéndonos directamente por WhatsApp al 960350938." },
+  { cat: "CAFETERÍAS", sub: "Reservas y pedidos", q: "¿Puedo hacer pedidos anticipados para recoger?", a: "Los pedidos se hacen directamente en tienda." },
+  { cat: "CAFETERÍAS", sub: "Delivery / Para llevar", q: "¿Hacen Delivery?", a: "No contamos con delivery propio, pero sí estamos presentes en las aplicaciones de Rappi y PedidosYa!" },
+  { cat: "CAFETERÍAS", sub: "Delivery / Para llevar", q: "¿Tienen la opción para llevar?", a: "Sí, contamos con la opción para llevar." },
+  { cat: "CAFETERÍAS", sub: "Otros", q: "¿Qué métodos tienen para pasar café?", a: "Ofrecemos métodos de preparación como V60, Chemex, Aeropress, Cold brew, entre otros." },
+  { cat: "TIENDA ONLINE", sub: "Productos", q: "¿Qué productos venden en la tienda online?", a: "En nuestra tienda online encontrarás bolsas de café de especialidad (en grano o molido), merch Don Salazar (accesorios, cafeteras portátiles, equipamiento para preparar café en casa como filtros y molinos)." },
+  { cat: "TIENDA ONLINE", sub: "Productos", q: "¿Los cafés son los mismos que sirven en la cafetería?", a: "Sí, trabajamos con los mismos granos de origen que usamos en tienda." },
+  { cat: "TIENDA ONLINE", sub: "Productos", q: "¿Puedo elegir el nivel de molienda de mi café?", a: "Sí, al momento de hacer tu pedido podrás seleccionar entre grano entero o molienda para tu método de preparación preferido (espresso, filtrado, prensa francesa, etc.)." },
+  { cat: "TIENDA ONLINE", sub: "Productos", q: "¿Cómo sé qué café elegir si soy principiante?", a: "En cada producto encontrarás notas de cata, nivel de intensidad y métodos recomendados. Si aún tienes dudas, escríbenos por WhatsApp y pide hablar con un asesor, te ayudamos a elegir según tu gusto." },
+  { cat: "TIENDA ONLINE", sub: "Proceso de compra", q: "¿Cómo hago un pedido?", a: "Puedes hacer el pedido por WhatsApp o por la página web.\n\nMétodos de pago disponibles:\n• Yape: 908872581 (Titular: Don Salazar SAC)\n• Transferencia BCP: Cuenta en soles 1939942019032 (CCI: 00219300994201903216)\n• Tarjeta: Nos comunicamos con un asesor.\n\nUna vez realizado el pago, envía la captura del comprobante junto con tus datos:\n- Nombre completo\n- DNI\n- Celular\n- Pedido\n- Correo\n- Envío o recojo\n- Dirección (si es envío)" },
+  { cat: "TIENDA ONLINE", sub: "Proceso de compra", q: "¿Puedo modificar o cancelar mi pedido después de realizarlo?", a: "Puedes solicitar cambios o cancelaciones dentro de las primeras horas posteriores al pedido escribiéndonos por WhatsApp. Una vez despachado, no es posible modificarlo." },
+  { cat: "TIENDA ONLINE", sub: "Proceso de compra", q: "¿Cómo sé que mi pedido fue confirmado?", a: "Un asesor se comunicará contigo para confirmar tu pedido de manera personal." },
+  { cat: "TIENDA ONLINE", sub: "Pagos", q: "¿Qué métodos de pago aceptan?", a: "Aceptamos tarjetas de crédito y débito (Visa, Mastercard), Yape y transferencias bancarias." },
+  { cat: "TIENDA ONLINE", sub: "Pagos", q: "¿Puedo pagar en cuotas?", a: "Dependiendo de tu banco y tipo de tarjeta, podrías dividir el pago en cuotas directamente desde tu entidad financiera. Consúltalo con tu banco al momento de pagar." },
+  { cat: "TIENDA ONLINE", sub: "Pagos", q: "¿Emiten boleta o factura electrónica?", a: "Sí, emitimos comprobante electrónico automáticamente. Si necesitas factura, indícalo en los comentarios del pedido e ingresa tu RUC." },
+  { cat: "TIENDA ONLINE", sub: "Envíos", q: "¿Hacen envíos a todo el Perú?", a: "Sí, hacemos envíos a todo el Perú mediante Olva Courier. Si estás en Lima Metropolitana se puede gestionar un envío rápido siempre y cuando el pedido sea sencillo de preparar." },
+  { cat: "TIENDA ONLINE", sub: "Envíos", q: "¿Cuánto cuesta el envío?", a: "El envío dentro de Lima Metropolitana tiene un costo de S/10 y a provincia S/20.\n\nEnvío gratuito:\n• Lima: en compras mayores a S/200\n• Provincia: en compras mayores a S/300" },
+  { cat: "TIENDA ONLINE", sub: "Envíos", q: "¿Cuánto demora en llegar mi pedido?", a: "El despacho de los pedidos tiene un tiempo de 3 días hábiles dentro de Lima Metropolitana, y 5 días hábiles en provincia. En caso de productos personalizados, se agregan 2 días hábiles adicionales." },
+  { cat: "TIENDA ONLINE", sub: "Envíos", q: "¿Cómo puedo rastrear mi pedido?", a: "Una vez despachado, se te enviará un correo o mensaje por WhatsApp con tu número de tracking." },
+  { cat: "TIENDA ONLINE", sub: "Envíos", q: "¿Qué pasa si mi pedido llega dañado o incompleto?", a: "Escríbenos dentro de las 48 horas de recibido tu paquete al WhatsApp con fotos del producto y del empaque. Coordinamos un cambio o reembolso." },
+  { cat: "TALLERES", sub: "General", q: "¿Qué talleres de café ofrece Don Salazar?", a: "Contamos con dos talleres:\n• Coffee for Dummies: ideal para quienes quieren entender el mundo del café desde cero.\n• Arte Latte for Dummies: enfocado en aprender a crear diseños en la leche de tu café." },
+  { cat: "TALLERES", sub: "General", q: "¿Para quién están dirigidos los talleres?", a: "Ambos talleres son para principiantes y entusiastas del café. No necesitas experiencia previa para inscribirte." },
+  { cat: "TALLERES", sub: "General", q: "¿Dónde se realizan los talleres?", a: "Los talleres se realizan en nuestra sede de Av. José Chávez 148, Miraflores." },
+  { cat: "TALLERES", sub: "General", q: "¿Cuánto dura cada taller?", a: "Los talleres tienen una duración de 2 horas: 1 hora teórica y 1 hora práctica." },
+  { cat: "TALLERES", sub: "General", q: "¿Qué incluye la inscripción?", a: "La inscripción incluye una bolsa de notex de regalo con un cuaderno, lapicero, sticker y bolsa de café de regalo." },
+  { cat: "TALLERES", sub: "General", q: "¿Necesito saber algo de café para asistir?", a: "No, no es necesario. En los talleres te enseñarán los principios básicos del café. Es un taller para principiantes." },
+  { cat: "MÚSICA EN VIVO", sub: "Sedes, fechas y horarios", q: "¿Cómo me entero de la agenda de música en vivo?", a: "A principios de mes publicamos las fechas en las que tendremos música en vivo en nuestro Instagram." },
+  { cat: "MÚSICA EN VIVO", sub: "Sedes, fechas y horarios", q: "¿Tienen música en vivo todos los días?", a: "No, la música en vivo suele ser los viernes, pero es bueno consultar las fechas exactas porque esto puede variar." },
+  { cat: "MÚSICA EN VIVO", sub: "Sedes, fechas y horarios", q: "¿Cuáles son las sedes que tienen música en vivo?", a: "La sede que suele tener música en vivo es San Isidro. Sin embargo, a veces puede ser en Pardo. Dependerá de las fechas programadas." },
+  { cat: "MÚSICA EN VIVO", sub: "Sedes, fechas y horarios", q: "¿Qué instrumento tocan?", a: "Mayormente contamos con Saxofón en vivo, pero otras veces puede ser guitarra, canto, entre otros." },
+  { cat: "MÚSICA EN VIVO", sub: "Sedes, fechas y horarios", q: "¿A partir de qué hora?", a: "La música en vivo inicia desde las 7:30pm hasta las 9:45pm." },
+  { cat: "MÚSICA EN VIVO", sub: "Reservas", q: "¿Necesito reservar para asistir a un show?", a: "Pueden venir por orden de llegada. Sin embargo, recomendamos reservar para asegurar su mesa y evitar entrar en lista de espera." },
+  { cat: "MÚSICA EN VIVO", sub: "Reservas", q: "¿Los shows son aptos para todas las edades?", a: "Sí, la música en vivo es adecuada para todas las edades." },
+  { cat: "OUTLET", sub: "General", q: "¿Qué es el Outlet Don Salazar?", a: "Es nuestro espacio físico ubicado en Plaza San Miguel donde encontrarás productos Don Salazar a precios muy reducidos, con descuentos de hasta el 70%. Ideal para conseguir tu café favorito o merch DS a precios excepcionales." },
+  { cat: "OUTLET", sub: "General", q: "¿Por qué los productos tienen ese descuento tan grande?", a: "Los productos del outlet corresponden a tres categorías: versiones anteriores de nuestros productos, artículos con algún desperfecto estético menor, o productos sin empaque original. En todos los casos, la calidad del contenido está garantizada." },
+  { cat: "OUTLET", sub: "General", q: "¿Qué tipo de productos puedo encontrar en el outlet?", a: "Merch Don Salazar y equipamiento para preparación de café en casa, todo sujeto a disponibilidad de stock." },
+  { cat: "OUTLET", sub: "Ubicación y horario", q: "¿Dónde está ubicado el outlet?", a: "En Plaza San Miguel, segundo piso, en nuestro módulo de experiencia." },
+  { cat: "OUTLET", sub: "Ubicación y horario", q: "¿Cuáles son los horarios del outlet?", a: "El horario es el mismo que el de la cafetería: de Lunes a Domingo, de 10am a 10pm. Te recomendamos verificar horarios en feriados ya que pueden variar." },
+  { cat: "OUTLET", sub: "Productos", q: "¿Cómo puedo ver qué productos tienen disponibles?", a: "Contamos con un catálogo digital de productos disponibles en el outlet, o también puedes consultarlo directamente en el local. El stock es limitado y se actualiza constantemente." },
+  { cat: "OUTLET", sub: "Productos", q: "¿Puedo comprar productos del outlet de manera online o por delivery?", a: "No. Las compras en el outlet son exclusivamente presenciales." },
+  { cat: "OUTLET", sub: "Productos", q: "¿Puedo reservar un producto del catálogo antes de ir?", a: "El stock del outlet es limitado y se vende por orden de llegada. No realizamos reservas de productos, por lo que te recomendamos visitarnos pronto si ves algo que te interesa." },
+  { cat: "OUTLET", sub: "Productos", q: "¿Puedo devolver o cambiar un producto comprado en el outlet?", a: "Los productos del outlet se venden en las condiciones descritas en el catálogo (con desperfecto, sin empaque o versión anterior), por lo que no aplican cambios ni devoluciones salvo que el producto presente un defecto no informado al momento de la compra." },
+  { cat: "OUTLET", sub: "Consumo", q: "¿Puedo tomar café en el outlet?", a: "Claro que sí. La sede cuenta con una terraza y el outlet está al lado, también atendemos en la terraza." },
+  { cat: "FINCA", sub: "General", q: "¿Don Salazar tiene su propia finca de café?", a: "Sí. Contamos con nuestra finca ubicada en Villa Rica - La Merced, una de las zonas cafetaleras más reconocidas del Perú, donde producimos y cosechamos el café que llega a nuestras cafeterías y tienda online." },
+  { cat: "FINCA", sub: "General", q: "¿Producen su propio café?", a: "Claro que sí. En Don Salazar nos caracterizamos por ser la primera cadena de cafeterías peruanas que está en toda la cadena de valor. Desde el grano hasta la taza." },
+  { cat: "FINCA", sub: "General", q: "¿Por qué Villa Rica?", a: "Todo comenzó cuando Don Héctor Marín, el abuelo de la familia, dio vida a la Finca Marín en 1942. Villa Rica es una región privilegiada para el cultivo de café de especialidad gracias a su altitud, clima y suelo. Es considerada una de las capitales del café peruano, lo que nos permite producir granos de altísima calidad con un perfil de sabor único." },
+  { cat: "FINCA", sub: "General", q: "¿Hay alguna forma de conocer más sobre la finca y su proceso?", a: "Sí. En nuestros talleres Coffee for Dummies y Arte Latte for Dummies en Miraflores compartimos todo el proceso que hay detrás de nuestro café, incluyendo lo que ocurre en la finca. También publicamos contenido de la finca en nuestras redes sociales." },
+  { cat: "EMPLEO", sub: "Postulaciones", q: "¿Qué se requiere para trabajar con ustedes?", a: "Si quieres ser parte de nuestro equipo en ATC (atención al cliente) se requiere pasión y muchas ganas de aprender." },
+  { cat: "EMPLEO", sub: "Postulaciones", q: "Quiero trabajar, ¿a dónde envío mi CV?", a: "Puedes rellenar el siguiente formulario para postular: https://tally.so/r/w5R5Ov" },
+  { cat: "COLABORACIONES", sub: "Alianzas", q: "Queremos aliarnos con su empresa…", a: "¡Muchas gracias por pensar en nosotros! Por favor, para una propuesta de alianzas envíala al siguiente correo: comercial@donsalazar.com" },
+  { cat: "COLABORACIONES", sub: "Alianzas", q: "Nos gustaría colaborar con ustedes…", a: "¡Nos alegra que piensen en nuestra marca! Por favor, envíanos un correo a comercial@donsalazar.com" },
+  { cat: "B2B", sub: "Eventos", q: "Quisieramos cotizar un evento con ustedes…", a: "¡Estaríamos más que encantados de trabajar con ustedes! Te derivaremos con un asesor para una atención más personalizada." },
+  { cat: "B2B", sub: "Eventos", q: "¿Van a eventos?", a: "Depende del tipo de evento que necesiten, pero usualmente sí vamos a eventos. Te derivaré con un asesor para una atención más personalizada." },
+  { cat: "B2B", sub: "Café al por mayor", q: "Me gustaría comprar café al por mayor", a: "¡Excelente decisión! Sí ofrecemos café al por mayor para emprendedores y/o empresas que aman el buen café peruano. Te derivaré con un asesor para una atención más personalizada." },
+  { cat: "PROVEEDORES", sub: "Servicios", q: "¿A dónde envío mi propuesta?", a: "Puedes enviar tu propuesta al correo: mbriceñom@donsalazar.com" },
+  { cat: "RECLAMOS", sub: "Libro de reclamaciones", q: "Quisiera presentar un reclamo…", a: "Lamentamos tu experiencia. Por favor, déjame derivarte con un asesor para una atención más personalizada." },
+  { cat: "RECLAMOS", sub: "Sugerencias", q: "Les sugiero que…", a: "¡Agradecemos mucho la sugerencia! Su opinión nos ayuda a seguir mejorando y creciendo como marca. Derivaré su recomendación con un asesor." },
+  { cat: "OTROS", sub: "Coworking", q: "Quisiera reservar la salita en Miraflores…", a: "¡Qué gran idea! La salita de coworking en nuestra sede de Miraflores es ideal para reuniones de trabajo. La salita tiene un costo de S/150 por 2 horas que se devuelve en consumo. Incluye mobiliario, puntos de luz, una TV y cable para conectar y proyectar." },
+  { cat: "OTROS", sub: "Coworking", q: "¿Para cuántas personas máximo se puede reservar la salita?", a: "La salita tiene un aforo de 8 personas. Como máximo entran 10 personas." }
+];
+
+// Build categories
+const cats = ['all', ...new Set(faqs.map(f => f.cat))];
+const tabsWrap = document.getElementById('tabsWrap');
+const mainContent = document.getElementById('mainContent');
+
+cats.forEach(cat => {
+  if (cat === 'all') return;
+  const btn = document.createElement('button');
+  btn.className = 'tab';
+  btn.dataset.cat = cat;
+  const labels = {
+    'TIENDA ONLINE': 'Tienda Online',
+    'MÚSICA EN VIVO': 'Música en Vivo',
+    'OUTLET': 'Outlet',
+    'CAFETERÍAS': 'Cafeterías',
+    'TALLERES': 'Talleres',
+    'FINCA': 'Finca',
+    'EMPLEO': 'Empleo',
+    'COLABORACIONES': 'Colaboraciones',
+    'B2B': 'B2B',
+    'PROVEEDORES': 'Proveedores',
+    'RECLAMOS': 'Reclamos',
+    'OTROS': 'Otros'
+  };
+  btn.textContent = labels[cat] || cat;
+  tabsWrap.appendChild(btn);
+});
+
+// Build sections
+function buildSections(data) {
+  // Group by cat then sub
+  const grouped = {};
+  data.forEach(f => {
+    if (!grouped[f.cat]) grouped[f.cat] = {};
+    if (!grouped[f.cat][f.sub]) grouped[f.cat][f.sub] = [];
+    grouped[f.cat][f.sub].push(f);
+  });
+
+  // Remove existing sections
+  document.querySelectorAll('.cat-section').forEach(el => el.remove());
+
+  const noResults = document.getElementById('no-results');
+
+  if (data.length === 0) {
+    noResults.style.display = 'block';
+    return;
+  }
+  noResults.style.display = 'none';
+
+  Object.entries(grouped).forEach(([cat, subs]) => {
+    const sec = document.createElement('div');
+    sec.className = 'cat-section visible';
+    sec.dataset.cat = cat;
+
+    const total = Object.values(subs).reduce((a, arr) => a + arr.length, 0);
+    const labels = { 'TIENDA ONLINE': 'Tienda Online', 'MÚSICA EN VIVO': 'Música en Vivo', 'OUTLET': 'Outlet Plaza San Miguel', 'CAFETERÍAS': 'Cafeterías', 'TALLERES': 'Talleres', 'FINCA': 'Finca', 'EMPLEO': 'Empleo', 'COLABORACIONES': 'Colaboraciones', 'B2B': 'B2B', 'PROVEEDORES': 'Proveedores', 'RECLAMOS': 'Reclamos', 'OTROS': 'Otros' };
+
+    sec.innerHTML = `<div class="cat-header"><h2 class="cat-title">${labels[cat] || cat}</h2><span class="cat-count">${total} pregunta${total !== 1 ? 's' : ''}</span></div>`;
+
+    Object.entries(subs).forEach(([sub, items]) => {
+      const subDiv = document.createElement('div');
+      subDiv.className = 'subcat';
+      subDiv.innerHTML = `<p class="subcat-label">${sub}</p>`;
+
+      items.forEach(f => {
+        const item = document.createElement('div');
+        item.className = 'faq-item';
+
+        const ans = f.a.replace(/https?:\/\/[^\s]+/g, url => `<a href="${url}" target="_blank">${url}</a>`);
+
+        item.innerHTML = `
+          <button class="faq-q">
+            <span>${f._qhl || f.q}</span>
+            <span class="faq-icon">+</span>
+          </button>
+          <div class="faq-a">
+            <div class="faq-a-inner">${f._ahl || ans}</div>
+          </div>`;
+
+        item.querySelector('.faq-q').addEventListener('click', () => {
+          const isOpen = item.classList.contains('open');
+          // Close all
+          document.querySelectorAll('.faq-item.open').forEach(el => {
+            el.classList.remove('open');
+            el.querySelector('.faq-a').style.maxHeight = '0';
+          });
+          if (!isOpen) {
+            item.classList.add('open');
+            const inner = item.querySelector('.faq-a-inner');
+            item.querySelector('.faq-a').style.maxHeight = inner.scrollHeight + 40 + 'px';
+          }
+        });
+
+        subDiv.appendChild(item);
+      });
+
+      sec.appendChild(subDiv);
+    });
+
+    mainContent.insertBefore(sec, document.getElementById('no-results'));
+  });
+}
+
+buildSections(faqs);
+
+// Tabs
+document.querySelectorAll('.tab').forEach(tab => {
+  tab.addEventListener('click', () => {
+    document.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
+    tab.classList.add('active');
+    document.getElementById('searchInput').value = '';
+    const cat = tab.dataset.cat;
+    if (cat === 'all') {
+      buildSections(faqs);
+    } else {
+      buildSections(faqs.filter(f => f.cat === cat));
+    }
+  });
+});
+
+// Search
+function highlight(text, term) {
+  if (!term) return text;
+  const re = new RegExp(`(${term.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')})`, 'gi');
+  return text.replace(re, '<mark>$1</mark>');
+}
+
+document.getElementById('searchInput').addEventListener('input', function () {
+  const term = this.value.trim().toLowerCase();
+  document.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
+  document.querySelector('.tab[data-cat="all"]').classList.add('active');
+
+  if (!term) {
+    buildSections(faqs);
+    return;
+  }
+
+  const filtered = faqs
+    .filter(f => f.q.toLowerCase().includes(term) || f.a.toLowerCase().includes(term))
+    .map(f => ({ ...f, _qhl: highlight(f.q, term), _ahl: highlight(f.a, term).replace(/https?:\/\/[^\s<]+/g, url => `<a href="${url.replace(/<mark>/g,'').replace(/<\/mark>/g,'')}" target="_blank">${url}</a>`) }));
+
+  buildSections(filtered);
+});
+</script>
+</body>
+</html>
